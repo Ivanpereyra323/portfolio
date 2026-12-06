@@ -1,0 +1,1314 @@
+/* ==========================
+   BASE
+   ========================== */
+
+:root {
+  /* Valor inicial; el JS lo ajusta al alto real del navbar */
+  --navbar-height: 106px;
+}
+
+body {
+  margin: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #967331;
+  outline-offset: 4px;
+}
+
+
+/* ==========================
+   NAVBAR
+   ========================== */
+
+.custom-navbar {
+  min-height: 78px;
+
+  background: rgba(217, 217, 217, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.custom-navbar .navbar-brand {
+  margin-right: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 90px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.logo-svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.brand-role {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #2a2a2a;
+  white-space: nowrap;
+}
+
+.custom-navbar .nav-link {
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+
+  color: #1f1f1f;
+  font-size: 0.95rem;
+
+  transition: opacity 0.2s ease;
+}
+
+.custom-navbar .nav-link:hover {
+  opacity: 0.65;
+}
+
+.custom-navbar .nav-link.active {
+  color: #111;
+}
+
+
+/* ==========================
+   HERO: DISTRIBUCIÓN GENERAL
+   ========================== */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+
+  /* Altura disponible debajo del navbar */
+  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100dvh - var(--navbar-height));
+
+  padding: 0;
+
+  background:
+    #efefef
+    url("./logos/Fondo.jpg")
+    center / cover
+    no-repeat;
+}
+
+/* Conserva la capa decorativa del HTML.
+   La imagen ya está aplicada en .hero-section. */
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Contenido principal: ocupa el espacio sobre las tecnologías */
+.hero-container {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+
+  width: 100%;
+  padding: 32px;
+}
+
+.hero-content {
+  flex: 1 0 auto;
+
+  /* La fila ya no ocupa otra pantalla completa */
+  min-height: 0;
+  align-items: center;
+  row-gap: 32px;
+}
+
+.hero-left,
+.hero-right {
+  align-self: center;
+  min-width: 0;
+  padding-bottom: 0;
+}
+
+
+/* ==========================
+   HERO: NOMBRE Y TÍTULO
+   ========================== */
+
+.hero-name {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: #2c2c2c;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  /* Sin el max-width: 4.4ch que comprimía el título */
+  max-width: 100%;
+
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  line-height: 1;
+  color: #111;
+
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.hero-title span {
+  margin: 8px 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+
+/* ==========================
+   HERO: FECHA Y DESCRIPCIÓN
+   ========================== */
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 32px;
+  margin-top: 0;
+}
+
+.hero-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  color: #111;
+  line-height: 1;
+}
+
+.hero-day {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 400;
+}
+
+.hero-month {
+  margin-top: 6px;
+  margin-left: 16px;
+
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  text-transform: lowercase;
+}
+
+.hero-description {
+  max-width: 330px;
+  margin: 0;
+
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: #1f1f1f;
+}
+
+
+/* ==========================
+   TECNOLOGÍAS: UBICACIÓN
+   ========================== */
+
+.tech-container {
+  position: relative;
+  z-index: 2;
+
+  /* La barra ocupa una fila propia debajo del contenido */
+  flex: 0 0 auto;
+
+  width: min(88%, 980px);
+  max-width: 980px;
+
+  margin: auto auto 24px;
+  padding: 0;
+}
+
+
+/* ==========================
+   TECNOLOGÍAS: PLACA NEGRA
+   ========================== */
+
+.tech-glass {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  padding: 14px 28px;
+
+  background: #000;
+  border: 1px solid rgba(177, 141, 65, 0.65);
+  border-radius: 6px;
+
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.tech-glass::before,
+.tech-glass::after {
+  content: none;
+}
+
+.tech-list {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 48px;
+  min-height: 48px;
+}
+
+.tech-item img {
+  display: block;
+
+  width: 38px;
+  height: 38px;
+
+  object-fit: contain;
+  filter: none;
+}
+
+
+/* ==========================
+   TABLET Y MOBILE
+   ========================== */
+
+@media (max-width: 991.98px) {
+  :root {
+    --navbar-height: 72px;
+  }
+
+  /* Navbar */
+  .custom-navbar {
+    min-height: 72px;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .brand-role {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .logo-box {
+    height: 58px;
+  }
+
+  .custom-navbar .navbar-collapse {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .custom-navbar .nav-link {
+    padding: 0.5rem 0;
+  }
+
+  /* Hero */
+  .hero-container {
+    padding: 32px 20px;
+  }
+
+  .hero-content {
+    row-gap: 32px;
+  }
+
+  .hero-left,
+  .hero-right {
+    text-align: left;
+    padding-bottom: 0;
+  }
+
+  .hero-title {
+    max-width: 100%;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .hero-title span {
+    font-size: 1.5rem;
+  }
+
+  .hero-right {
+    gap: 24px;
+
+    /* Elimina el espacio de 10rem del CSS anterior */
+    margin-top: 0;
+  }
+
+  .hero-day {
+    font-size: 3rem;
+  }
+
+  .hero-month {
+    font-size: 1.8rem;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  /* Tecnologías */
+  .tech-container {
+    width: calc(100% - 40px);
+    max-width: 980px;
+
+    margin: auto auto 24px;
+    padding: 0;
+  }
+
+  .tech-glass {
+    padding: 12px 16px;
+  }
+
+  .tech-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .tech-item img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+
+/* ==========================
+   CELULARES CHICOS
+   ========================== */
+
+@media (max-width: 575.98px) {
+  .brand-role {
+    max-width: 160px;
+    white-space: normal;
+
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 9vw, 3rem);
+  }
+
+  .tech-list {
+    gap: 12px;
+  }
+
+  .tech-item {
+    flex-basis: 40px;
+    min-height: 40px;
+  }
+}
+
+
+/* ==========================
+   MOVIMIENTO REDUCIDO
+   ========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-navbar .nav-link {
+    transition: none;
+  }
+}
+/* ==========================
+   SERVICIOS
+   ========================== */
+
+.services-section {
+  --services-bg: #d9d9d9;
+  --services-text: #22211f;
+  --services-muted: #514c43;
+  --services-gold: #795b25;
+  --services-line: rgba(54, 43, 25, 0.2);
+
+  padding: clamp(48px, 7vw, 96px) 0;
+
+  background: var(--services-bg);
+  color: var(--services-text);
+
+  scroll-margin-top: calc(var(--navbar-height, 106px) + 16px);
+}
+
+.services-container {
+  max-width: 1160px;
+  padding-inline: 24px;
+}
+
+
+/* Encabezado */
+
+.services-heading {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.services-eyebrow {
+  margin: 0 0 12px;
+
+  color: var(--services-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.services-title {
+  margin: 0 0 20px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.services-intro {
+  max-width: 58ch;
+  margin: 0;
+
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--services-muted);
+}
+
+
+/* Listado */
+
+.services-list {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+  border-top: 1px solid var(--services-line);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns:
+    48px
+    minmax(0, 0.9fr)
+    minmax(0, 1.3fr);
+
+  align-items: start;
+  gap: 32px;
+
+  padding-block: 32px;
+  border-bottom: 1px solid var(--services-line);
+}
+
+.service-number {
+  padding-top: 4px;
+
+  color: var(--services-gold);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.service-title {
+  margin: 0;
+
+  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.service-details {
+  min-width: 0;
+}
+
+.service-details p {
+  margin: 0;
+
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--services-muted);
+}
+
+.service-note {
+  display: block;
+  margin-top: 12px;
+
+  color: var(--services-gold);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+
+/* Cierre */
+
+.services-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+
+  margin-top: 40px;
+}
+
+.services-footer-copy {
+  max-width: 56ch;
+}
+
+.services-footer-title {
+  margin: 0 0 8px;
+
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.services-footer-description {
+  margin: 0;
+
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--services-muted);
+}
+
+.services-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 12px 20px;
+
+  background: #22211f;
+  border: 1px solid var(--services-gold);
+  border-radius: 4px;
+
+  color: #f4f0e8;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.services-button:hover {
+  background: #3a3225;
+  border-color: #a17d3b;
+  color: #fff;
+}
+
+.services-button:active {
+  background: #100f0d;
+}
+
+.services-button:focus-visible {
+  outline: 2px solid var(--services-gold);
+  outline-offset: 4px;
+}
+
+.services-disclaimer {
+  max-width: 85ch;
+  margin: 24px 0 0;
+
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--services-muted);
+}
+
+
+/* ==========================
+   SERVICIOS: MOBILE
+   ========================== */
+
+@media (max-width: 767.98px) {
+  .services-container {
+    padding-inline: 20px;
+  }
+
+  .services-heading {
+    margin-bottom: 32px;
+  }
+
+  .service-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px 16px;
+
+    padding-block: 24px;
+  }
+
+  .service-number {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .service-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .service-details {
+    grid-column: 2;
+  }
+
+  .services-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+
+    margin-top: 32px;
+  }
+
+  .services-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-button {
+    transition: none;
+  }
+}
+/* ==========================
+   ESTUDIOS
+   ========================== */
+
+.studies-section {
+  position: relative;
+
+  padding: 24px 0 64px;
+  background: #d9d9d9;
+  color: #1f1f1f;
+
+  /* Deja visible el título al navegar desde el navbar */
+  scroll-margin-top: calc(var(--navbar-height, 106px) + 16px);
+}
+
+.studies-container {
+  max-width: 1440px;
+  padding-inline: 24px;
+}
+
+
+/* Encabezado */
+
+.studies-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  margin-bottom: 24px;
+}
+
+.studies-logo {
+  display: block;
+
+  width: 40px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.studies-title {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+
+/* Tarjetas */
+
+.study-card {
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  min-height: 360px;
+  padding: 24px;
+
+  background: #cfcbcb;
+  border: 1px solid rgba(55, 45, 30, 0.08);
+  border-radius: 4px;
+}
+
+.study-card-heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 80px;
+  margin-bottom: 24px;
+
+  text-align: center;
+}
+
+.study-name {
+  margin: 0;
+
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.study-institution {
+  margin: 0;
+
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #48423b;
+}
+
+
+/* Certificados y QR */
+
+.study-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 200px;
+}
+
+.study-image {
+  display: block;
+
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  max-height: 260px;
+
+  object-fit: contain;
+}
+
+.study-image-qr {
+  width: min(100%, 180px);
+  max-height: none;
+}
+
+.studies-logo {
+  display: block;
+
+  width: auto;
+  height: 90px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+  
+/* Mobile */
+
+@media (max-width: 767.98px) {
+  .studies-section {
+    padding-block: 24px 40px;
+  }
+
+  .studies-container {
+    padding-inline: 20px;
+  }
+
+  .studies-heading {
+    margin-bottom: 20px;
+  }
+
+  .study-card {
+    min-height: 320px;
+    padding: 20px;
+  }
+
+  .study-card-heading {
+    min-height: auto;
+  }
+}
+
+/* ==========================
+   PROYECTOS
+   ========================== */
+
+.projects-section {
+  padding: clamp(40px, 6vw, 80px) 0;
+
+  background: #d9d9d9;
+  color: #22211f;
+
+  scroll-margin-top: calc(var(--navbar-height, 106px) + 16px);
+}
+
+.projects-container {
+  max-width: 1160px;
+  padding-inline: 24px;
+}
+
+
+/* Encabezado */
+
+.projects-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  margin-bottom: 32px;
+}
+
+.projects-logo {
+  display: block;
+
+  width: auto;
+  height: 90px;
+  flex-shrink: 0;
+
+  object-fit: contain;
+  margin-right: -16px;
+}
+
+.projects-title {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+
+/* Tarjeta: captura arriba, información abajo */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  min-width: 0;
+}
+
+
+/* Marco de la captura */
+
+.project-preview {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+
+  background: #c9c3bb;
+  border: 1px solid rgba(54, 43, 25, 0.12);
+  border-radius: 4px;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-preview-secondary {
+  background: #dec5c3;
+}
+
+
+/* Imagen: ocupa únicamente el marco */
+
+.project-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  margin: 0;
+
+  object-fit: cover;
+  object-position: center top;
+
+  transition: transform 250ms ease;
+}
+
+/* Solo se anima la captura cuando es un enlace */
+a.project-preview:hover .project-image {
+  transform: scale(1.025);
+}
+
+a.project-preview:active .project-image {
+  transform: scale(1);
+}
+
+.project-preview:focus-visible {
+  outline: 2px solid #795b25;
+  outline-offset: 4px;
+}
+
+.project-placeholder {
+  padding: 24px;
+
+  color: #484039;
+  font-size: 1rem;
+  text-align: center;
+}
+
+
+/* Información: fuera del marco de la captura */
+
+.project-info {
+  position: static;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  flex: 1;
+  min-width: 0;
+
+  margin: 0;
+  padding-top: 20px;
+}
+
+.project-category {
+  margin: 0 0 8px;
+
+  color: #795b25;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-name {
+  margin: 0 0 12px;
+
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.project-description {
+  max-width: 58ch;
+  margin: 0 0 20px;
+
+  color: #514c43;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+
+/* Tecnologías */
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 0 0 24px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 4px 10px;
+
+  border: 1px solid rgba(54, 43, 25, 0.18);
+  border-radius: 4px;
+
+  color: #48423b;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+
+/* Enlace de texto */
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 44px;
+  margin-top: auto;
+
+  color: #32281a;
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  text-decoration: underline;
+  text-decoration-color: #967331;
+  text-underline-offset: 6px;
+
+  transition: color 180ms ease;
+}
+
+.project-link:hover {
+  color: #795b25;
+}
+
+.project-link:active {
+  color: #111;
+}
+
+.project-link:focus-visible {
+  outline: 2px solid #795b25;
+  outline-offset: 4px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+  .projects-container {
+    padding-inline: 20px;
+  }
+
+  .projects-heading {
+    margin-bottom: 24px;
+  }
+
+  .project-info {
+    padding-top: 16px;
+  }
+
+  .projects-section .row {
+    row-gap: 40px;
+  }
+}
+
+
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image,
+  .project-link {
+    transition: none;
+  }
+
+  a.project-preview:hover .project-image {
+    transform: none;
+  }
+}
+
+/* ==========================
+   CONTACTO
+   ========================== */
+
+.contact-section {
+  padding: 64px 0 24px;
+
+  background: linear-gradient(
+    to bottom,
+    #d9d9d9 0%,
+    #e3dfbf 30%,
+    #f5eaa8 65%,
+    #fffbed 100%
+  );
+
+  color: #22211f;
+
+  scroll-margin-top: calc(var(--navbar-height, 106px) + 16px);
+}
+
+.contact-container {
+  max-width: 1100px;
+  padding-inline: 24px;
+}
+
+
+/* Encabezado */
+
+.contact-heading {
+  text-align: center;
+}
+
+.contact-intro {
+  margin: 0 0 12px;
+
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+}
+
+.contact-title {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* Enlaces */
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+
+  margin: 32px 0 20px;
+  padding: 0;
+
+  text-align: center;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 48px;
+  padding: 8px 12px;
+
+  color: #29251b;
+  font-size: 1rem;
+  text-decoration: none;
+
+  transition: color 180ms ease;
+}
+
+.contact-link span {
+  font-size: 0.9rem;
+}
+
+/* Se aplican cuando agregues los enlaces reales */
+.contact-link[href]:hover {
+  color: #71521c;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.contact-link[href]:active {
+  color: #111;
+}
+
+.contact-link:focus-visible,
+.contact-brand:focus-visible {
+  outline: 2px solid #795b25;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+
+/* Logo de cierre */
+
+.contact-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.contact-logo {
+  display: block;
+
+  width: auto;
+  height: 120px;
+  max-width: 100%;
+
+  object-fit: contain;
+}
+
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .contact-section {
+    padding-top: 48px;
+  }
+
+  .contact-container {
+    padding-inline: 20px;
+  }
+
+  .contact-links {
+    gap: 4px;
+    margin-top: 24px;
+  }
+
+  .contact-link {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 0.875rem;
+  }
+
+  .contact-logo {
+    height: 100px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .contact-links {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-link {
+    transition: none;
+  }
+}
+
+/* Ícono */
+.contact-link .bi {
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Nombre de la red */
+.contact-link span {
+  font-size: inherit;
+}
+
+@media (max-width: 575.98px) {
+  .contact-link .bi {
+    font-size: 1.15rem;
+  }
+}
