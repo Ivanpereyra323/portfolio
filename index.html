@@ -16,10 +16,7 @@
   <!-- Estilos personalizados: después de Bootstrap -->
   <link rel="stylesheet" href="style.css">
   <!-- Bootstrap Icons -->
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
 <body>
@@ -91,9 +88,8 @@
             <p class="hero-name">Ivan Pereyra</p>
 
             <h1 class="hero-title" id="hero-title">
-              Web Designer
-              <span>&amp;</span>
-              Developer
+              <span class="hero-line">Web Designer <span class="hero-amp">&amp;</span></span>
+              <span class="hero-line">Developer</span>
             </h1>
 
           </div>
@@ -107,13 +103,13 @@
             </div>
 
             <p class="hero-description">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Dignissimos excepturi enim repellat accusantium ab
-              perferendis mollitia placeat similique dolorum dolorem!
-              Dolores sint quod id consectetur iure illo eius
-              dignissimos voluptate.
+              Diseño y desarrollo sitios web para profesionales y emprendimientos: claros, rápidos y pensados para que
+              te encuentren y te contacten.
             </p>
-
+            <a href="#contacto" class="services-button hero-cta">
+              Consultar por mi proyecto
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
         </div>
@@ -121,42 +117,31 @@
       <!-- Fin del contenido principal -->
 
       <!-- Tecnologías: debajo del contenido, fuera de la fila -->
-      <div class="container tech-container">
-        <div class="tech-glass">
+      <div class="tech-glass">
+ <div class="tech-marquee">
 
-          <ul class="tech-list list-unstyled mb-0" aria-label="Herramientas y tecnologías que utilizo">
+  <ul class="tech-group list-unstyled mb-0" aria-label="Herramientas y tecnologías que utilizo">
+    <li class="tech-item"><img src="./logos/html.png" alt="HTML" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/gt.png" alt="GitHub" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/css.png" alt="CSS" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/figma.png" alt="Figma" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/jv.png" alt="JavaScript" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/rt.png" alt="React" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/ps.png" alt="Photoshop" width="40" height="40"></li>
+  </ul>
 
-            <li class="tech-item">
-              <img src="./logos/html.png" alt="HTML" width="40" height="40" loading="lazy">
-            </li>
+  <!-- Copia decorativa para el bucle -->
+  <ul class="tech-group list-unstyled mb-0" aria-hidden="true">
+    <li class="tech-item"><img src="./logos/html.png" alt="" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/gt.png" alt="" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/css.png" alt="" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/figma.png" alt="" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/jv.png" alt="" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/rt.png" alt="" width="40" height="40"></li>
+    <li class="tech-item"><img src="./logos/ps.png" alt="" width="40" height="40"></li>
+  </ul>
 
-            <li class="tech-item">
-              <img src="./logos/gt.png" alt="GitHub" width="40" height="40" loading="lazy">
-            </li>
-
-            <li class="tech-item">
-              <img src="./logos/css.png" alt="CSS" width="40" height="40" loading="lazy">
-            </li>
-
-            <li class="tech-item">
-              <img src="./logos/figma.png" alt="Figma" width="40" height="40" loading="lazy">
-            </li>
-
-            <li class="tech-item">
-              <img src="./logos/jv.png" alt="JavaScript" width="40" height="40" loading="lazy">
-            </li>
-
-            <li class="tech-item">
-              <img src="./logos/rt.png" alt="React" width="40" height="40" loading="lazy">
-            </li>
-
-            <li class="tech-item">
-              <img src="./logos/ps.png" alt="Photoshop" width="40" height="40" loading="lazy">
-            </li>
-
-          </ul>
-
-        </div>
+</div>
       </div>
       <!-- Fin de tecnologías -->
 
@@ -351,7 +336,7 @@
 
               <div class="study-media">
 
-                <h1>En Proceso...</h1>
+                <p class="study-status">En proceso</p>
 
               </div>
 
@@ -405,210 +390,148 @@
       </div>
     </section>
     <!-- Fin de Estudios -->
- <!-- Proyectos -->
-<section
-  class="projects-section"
-  id="proyectos"
-  aria-labelledby="projects-title"
->
-  <div class="container projects-container">
+    <!-- Proyectos -->
+    <section class="projects-section" id="proyectos" aria-labelledby="projects-title">
+      <div class="container projects-container">
 
-    <header class="projects-heading">
-      <img
-        src="./logos/logo-svg.png"
-        alt=""
-        class="projects-logo"
-        width="50"
-        height="60"
-        loading="lazy"
-      >
+        <header class="projects-heading">
+          <img src="./logos/logo-svg.png" alt="" class="projects-logo" width="50" height="60" loading="lazy">
 
-      <h2 class="projects-title" id="projects-title">
-        Proyectos
-      </h2>
-    </header>
+          <h2 class="projects-title" id="projects-title">
+            Proyectos
+          </h2>
+        </header>
 
-    <div class="row g-4">
+        <div class="row g-4">
 
-      <!-- Proyecto 1 -->
-      <div class="col-12 col-md-6">
-        <article
-          class="project-card"
-          aria-labelledby="project-corina-title"
-        >
+          <!-- Proyecto 1 -->
+          <div class="col-12 col-md-6">
+            <article class="project-card" aria-labelledby="project-corina-title">
 
-          <a
-            href="https://corinaswistara.com.ar"
-            class="project-preview"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visitar el sitio de Corina Swistara, abre en otra pestaña"
-          >
-            <img
-              src="./Proyectos/Corina.png"
-              alt="Página de inicio de Corina Swistara"
-              class="project-image"
-              loading="lazy"
-            >
-          </a>
+              <a href="https://corinaswistara.com.ar" class="project-preview" target="_blank" rel="noopener noreferrer"
+                aria-label="Visitar el sitio de Corina Swistara, abre en otra pestaña">
+                <img src="./Proyectos/Corina.png" alt="Página de inicio de Corina Swistara" class="project-image"
+                  loading="lazy">
+              </a>
 
-          <div class="project-info">
-            <p class="project-category">
-              Sitio web profesional
-            </p>
+              <div class="project-info">
+                <p class="project-category">
+                  Sitio web profesional
+                </p>
 
-            <h3 class="project-name" id="project-corina-title">
-              Corina Swistara
-            </h3>
+                <h3 class="project-name" id="project-corina-title">
+                  Corina Swistara
+                </h3>
 
-            <p class="project-description">
-              Diseño y desarrollo de un sitio para una profesional
-              de la psicología, con presentación de servicios,
-              información de contacto y diseño responsive.
-            </p>
+                <p class="project-description">
+                  Diseño y desarrollo de un sitio para una profesional
+                  de la psicología, con presentación de servicios,
+                  información de contacto y diseño responsive.
+                </p>
 
-            <ul
-              class="project-tags"
-              aria-label="Tecnologías y tareas del proyecto"
-            >
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>Bootstrap</li>
-              <li>JavaScript</li>
-              <li>SEO inicial</li>
-            </ul>
+                <ul class="project-tags" aria-label="Tecnologías y tareas del proyecto">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Bootstrap</li>
+                  <li>JavaScript</li>
+                  <li>SEO inicial</li>
+                </ul>
 
 
+                </a>
+              </div>
+
+            </article>
+          </div>
+
+          <!-- Proyecto 2 -->
+          <div class="col-12 col-md-6">
+            <article class="project-card" aria-labelledby="project-rinconcito-title">
+
+              <div class="project-preview project-preview-secondary">
+                <span class="project-placeholder">
+                  Mi Rinconcito
+                </span>
+              </div>
+
+              <div class="project-info">
+                <p class="project-category">
+                  Proyecto web
+                </p>
+
+                <h3 class="project-name" id="project-rinconcito-title">
+                  Mi Rinconcito
+                </h3>
+
+                <p class="project-description">
+                  Espacio para presentar el objetivo del proyecto,
+                  el trabajo realizado y sus principales características.
+                </p>
+              </div>
+
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- Fin de Proyectos -->
+
+    <!-- Contacto -->
+    <section class="contact-section" id="contacto" aria-labelledby="contact-title">
+      <div class="container contact-container">
+
+        <header class="contact-heading">
+          <p class="contact-intro">
+            ¿Tenés algún proyecto en mente?
+          </p>
+
+          <h2 class="contact-title" id="contact-title">
+            Contacto
+          </h2>
+        </header>
+
+        <ul class="contact-links list-unstyled" aria-label="Medios de contacto">
+
+          <li>
+            <a class="contact-link" aria-disabled="true" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              <span>WhatsApp</span>
             </a>
-          </div>
+          </li>
 
-        </article>
+          <li>
+            <a class="contact-link" aria-disabled="true" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="contact-link" aria-disabled="true" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <!-- Logo de cierre -->
+        <a href="#inicio" class="contact-brand" aria-label="Ivan Pereyra: volver al inicio">
+          <img src="./logos/logo-svg.png" alt="" class="contact-logo" width="120" height="120" loading="lazy">
+        </a>
+
       </div>
+    </section>
+    <!-- Fin de Contacto -->
 
-      <!-- Proyecto 2 -->
-      <div class="col-12 col-md-6">
-        <article
-          class="project-card"
-          aria-labelledby="project-rinconcito-title"
-        >
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"></script>
 
-          <div class="project-preview project-preview-secondary">
-            <span class="project-placeholder">
-              Mi Rinconcito
-            </span>
-          </div>
-
-          <div class="project-info">
-            <p class="project-category">
-              Proyecto web
-            </p>
-
-            <h3 class="project-name" id="project-rinconcito-title">
-              Mi Rinconcito
-            </h3>
-
-            <p class="project-description">
-              Espacio para presentar el objetivo del proyecto,
-              el trabajo realizado y sus principales características.
-            </p>
-          </div>
-
-        </article>
-      </div>
-
-    </div>
-  </div>
-</section>
-<!-- Fin de Proyectos -->
-
-<!-- Contacto -->
-<section
-  class="contact-section"
-  id="contacto"
-  aria-labelledby="contact-title"
->
-  <div class="container contact-container">
-
-    <header class="contact-heading">
-      <p class="contact-intro">
-        ¿Tenés algún proyecto en mente?
-      </p>
-
-      <h2 class="contact-title" id="contact-title">
-        Contacto
-      </h2>
-    </header>
-
-    <ul
-  class="contact-links list-unstyled"
-  aria-label="Medios de contacto"
->
-
-  <li>
-    <a
-      class="contact-link"
-      aria-disabled="true"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <i class="bi bi-whatsapp" aria-hidden="true"></i>
-      <span>WhatsApp</span>
-    </a>
-  </li>
-
-  <li>
-    <a
-      class="contact-link"
-      aria-disabled="true"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <i class="bi bi-linkedin" aria-hidden="true"></i>
-      <span>LinkedIn</span>
-    </a>
-  </li>
-
-  <li>
-    <a
-      class="contact-link"
-      aria-disabled="true"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <i class="bi bi-github" aria-hidden="true"></i>
-      <span>GitHub</span>
-    </a>
-  </li>
-
-</ul>
-
-    <!-- Logo de cierre -->
-    <a
-      href="#inicio"
-      class="contact-brand"
-      aria-label="Ivan Pereyra: volver al inicio"
-    >
-      <img
-        src="./logos/logo-svg.png"
-        alt=""
-        class="contact-logo"
-        width="120"
-        height="120"
-        loading="lazy"
-      >
-    </a>
-
-  </div>
-</section>
-<!-- Fin de Contacto -->
-
-  <!-- Bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"></script>
-
-  <!-- Fecha y ajustes personalizados -->
-  <script src="animaciones.js"></script>
+    <!-- Fecha y ajustes personalizados -->
+    <script src="animaciones.js"></script>
 
 </body>
 

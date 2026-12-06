@@ -50,3 +50,14 @@ if (document.readyState === "loading") {
 } else {
   iniciarCristal();
 }
+function ajustarAltoNavbar() {
+  const nav = document.querySelector(".custom-navbar");
+  if (!nav) return;
+  document.documentElement.style.setProperty(
+    "--navbar-height",
+    `${nav.offsetHeight}px`
+  );
+}
+
+window.addEventListener("load", ajustarAltoNavbar);
+window.addEventListener("resize", ajustarAltoNavbar);

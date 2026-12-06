@@ -1,19 +1,41 @@
-/* ==========================
-   BASE
-   ========================== */
-
 :root {
-  /* Valor inicial; el JS lo ajusta al alto real del navbar */
-  --navbar-height: 106px;
+  /* Superficies y texto */
+  --bg: var(--bg);
+  --surface: #cfcbcb;
+  --ink: var(--ink);
+  --ink-muted: var(--ink-muted);
+  --line: rgba(54, 43, 25, 0.2);
+
+  /* Dorado: --gold para texto chico (contraste ~5:1 sobre --bg),
+     --gold-bright para bordes, focus y detalles */
+  --gold: #6d5120;
+  --gold-bright: var(--gold-bright);
+
+  /* Tipografía */
+  --font-display: var(--font-display);
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout */
+  --container: 1160px;
+  --gutter: 24px;
+  --navbar-height: 106px; /* lo ajusta el JS */
 }
 
 body {
   margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #967331;
+  outline: 2px solid var(--gold-bright);
   outline-offset: 4px;
 }
 
@@ -85,6 +107,8 @@ button:focus-visible {
    ========================== */
 
 .hero-section {
+  background: #d9d9d9;
+
   position: relative;
   isolation: isolate;
 
@@ -99,11 +123,6 @@ button:focus-visible {
 
   padding: 0;
 
-  background:
-    #efefef
-    url("./logos/Fondo.jpg")
-    center / cover
-    no-repeat;
 }
 
 /* Conserva la capa decorativa del HTML.
@@ -113,6 +132,28 @@ button:focus-visible {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+
+  background: url("./logos/Fondo.webp.webp") center bottom / auto 100% no-repeat;
+}
+
+/* Difumina los lados y la base hacia el gris del sitio */
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(to top,   #d9d9d9 0%, transparent 28%),
+    linear-gradient(to right, #d9d9d9 0%, transparent 25%),
+    linear-gradient(to left,  #d9d9d9 0%, transparent 25%);
+}
+
+@media (max-width: 767.98px) {
+  .hero-visual {
+    /* En celular la estatua queda abajo y el texto arriba */
+    background-size: auto 62%;
+    opacity: 0.9;
+  }
 }
 
 /* Contenido principal: ocupa el espacio sobre las tecnologías */
@@ -453,10 +494,10 @@ button:focus-visible {
    ========================== */
 
 .services-section {
-  --services-bg: #d9d9d9;
-  --services-text: #22211f;
-  --services-muted: #514c43;
-  --services-gold: #795b25;
+  --services-bg: var(--bg);
+  --services-text: var(--ink);
+  --services-muted: var(--ink-muted);
+  --services-gold: var(--gold);
   --services-line: rgba(54, 43, 25, 0.2);
 
   padding: clamp(48px, 7vw, 96px) 0;
@@ -493,7 +534,7 @@ button:focus-visible {
 .services-title {
   margin: 0 0 20px;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 400;
   line-height: 1.1;
@@ -613,7 +654,7 @@ button:focus-visible {
   min-height: 48px;
   padding: 12px 20px;
 
-  background: #22211f;
+  background: var(--ink);
   border: 1px solid var(--services-gold);
   border-radius: 4px;
 
@@ -712,7 +753,7 @@ button:focus-visible {
   position: relative;
 
   padding: 24px 0 64px;
-  background: #d9d9d9;
+  background: var(--bg);
   color: #1f1f1f;
 
   /* Deja visible el título al navegar desde el navbar */
@@ -747,7 +788,7 @@ button:focus-visible {
 .studies-title {
   margin: 0;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 400;
   line-height: 1.1;
@@ -867,8 +908,8 @@ button:focus-visible {
 .projects-section {
   padding: clamp(40px, 6vw, 80px) 0;
 
-  background: #d9d9d9;
-  color: #22211f;
+  background: var(--bg);
+  color: var(--ink);
 
   scroll-margin-top: calc(var(--navbar-height, 106px) + 16px);
 }
@@ -904,7 +945,7 @@ button:focus-visible {
 .projects-title {
   margin: 0;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 400;
   line-height: 1.1;
@@ -977,7 +1018,7 @@ a.project-preview:active .project-image {
 }
 
 .project-preview:focus-visible {
-  outline: 2px solid #795b25;
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -1009,7 +1050,7 @@ a.project-preview:active .project-image {
 .project-category {
   margin: 0 0 8px;
 
-  color: #795b25;
+  color: var(--gold);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1028,7 +1069,7 @@ a.project-preview:active .project-image {
   max-width: 58ch;
   margin: 0 0 20px;
 
-  color: #514c43;
+  color: var(--ink-muted);
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -1074,14 +1115,14 @@ a.project-preview:active .project-image {
   font-weight: 500;
 
   text-decoration: underline;
-  text-decoration-color: #967331;
+  text-decoration-color: var(--gold-bright);
   text-underline-offset: 6px;
 
   transition: color 180ms ease;
 }
 
 .project-link:hover {
-  color: #795b25;
+  color: var(--gold);
 }
 
 .project-link:active {
@@ -1089,7 +1130,7 @@ a.project-preview:active .project-image {
 }
 
 .project-link:focus-visible {
-  outline: 2px solid #795b25;
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -1137,13 +1178,13 @@ a.project-preview:active .project-image {
 
   background: linear-gradient(
     to bottom,
-    #d9d9d9 0%,
+    var(--bg) 0%,
     #e3dfbf 30%,
     #f5eaa8 65%,
     #fffbed 100%
   );
 
-  color: #22211f;
+  color: var(--ink);
 
   scroll-margin-top: calc(var(--navbar-height, 106px) + 16px);
 }
@@ -1170,7 +1211,7 @@ a.project-preview:active .project-image {
 .contact-title {
   margin: 0;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 400;
   line-height: 1.2;
@@ -1227,7 +1268,7 @@ a.project-preview:active .project-image {
 
 .contact-link:focus-visible,
 .contact-brand:focus-visible {
-  outline: 2px solid #795b25;
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -1310,5 +1351,135 @@ a.project-preview:active .project-image {
 @media (max-width: 575.98px) {
   .contact-link .bi {
     font-size: 1.15rem;
+  }
+}
+
+.study-status {
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--gold-bright);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ===== HERO: texto ===== */
+
+.hero-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 3.6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.hero-title .hero-line {
+  display: block;
+  margin: 0;
+  font-size: 1em;
+  white-space: nowrap;
+}
+
+.hero-title .hero-amp {
+  display: inline;
+  margin: 0;
+  font-size: 1em;
+  font-style: italic;
+  color: #6d5120; /* el dorado del sitio */
+}
+
+/* Fecha en una sola línea, alineada por la base */
+.hero-date {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.hero-month {
+  margin: 0;
+}
+
+/* Aleja el bloque de la derecha de las espinas de la corona */
+@media (min-width: 992px) {
+  .hero-right {
+    padding-left: clamp(24px, 3vw, 56px);
+  }
+}
+
+.hero-cta {
+  background: #22211f;
+  border: 1px solid #967331;
+  color: #f4f0e8;
+}
+
+.hero-cta:hover {
+  background: #3a3225;
+  border-color: #a17d3b;
+  color: #fff;
+}
+
+/* ===== TECNOLOGÍAS: barra corta, a caballo entre secciones ===== */
+
+.tech-container {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%); /* la mitad en el hero, la mitad en Servicios */
+
+  width: min(calc(100% - 40px), 600px);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  z-index: 3;
+}
+
+/* Deja lugar en Servicios para la mitad de la barra */
+.services-section {
+  padding-top: calc(clamp(48px, 7vw, 96px) + 44px);
+}
+
+/* Carrusel */
+.tech-marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.tech-glass .tech-group {
+  display: flex;
+  flex: 0 0 auto;        /* que no se achique */
+  min-width: 100%;       /* siempre al menos del ancho de la barra */
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+
+  animation: tech-scroll 30s linear infinite;
+}
+
+.tech-glass .tech-item {
+  flex: 0 0 48px;
+  margin-inline: 16px;
+}
+
+@keyframes tech-scroll {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-glass .tech-group {
+    animation: none;
+  }
+
+  .tech-glass .tech-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .tech-marquee {
+    justify-content: center;
+    -webkit-mask-image: none;
+            mask-image: none;
   }
 }
