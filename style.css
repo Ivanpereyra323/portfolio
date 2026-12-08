@@ -132,7 +132,7 @@ button:focus-visible {
   z-index: 0;
   pointer-events: none;
 
-  background: url("./logos/Fondo.webp") center bottom / auto 100% no-repeat;
+  background: url("./logos/Fondo.webp") center bottom / auto 112% no-repeat;
 }
 
 /* Difumina los lados y la base hacia el gris del sitio */
@@ -1431,32 +1431,13 @@ a.project-preview:active .project-image {
 }
 
 /* Resplandor dorado detrás de la fecha (es lo que el vidrio desenfoca) */
-.hero-right::before {
-  content: "";
-  position: absolute;
-  top: -18px;
-  left: calc(clamp(24px, 3vw, 56px) - 12px);
-  z-index: 0;
 
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(177, 141, 65, 0.95) 0%,
-    rgba(177, 141, 65, 0) 70%
-  );
-  filter: blur(8px);
-  pointer-events: none;
-}
 
 .hero-date {
   position: relative;
   z-index: 1;
 
-  padding: 14px 26px;
-  margin-bottom: 90px; /* más aire hasta el texto (se suma al gap) */
+  padding: 14px 26px; /* más aire hasta el texto (se suma al gap) */
 
   background: linear-gradient(
     135deg,
@@ -1537,5 +1518,142 @@ a.project-preview:active .project-image {
 @media (max-width: 767.98px) {
   .section-heading {
     margin-bottom: 32px;
+  }
+}
+/* ===== HERO: fecha (el wrapper agrupa fecha + resplandor) ===== */
+
+.hero-date-wrap {
+  position: relative;
+  margin-bottom: 20px;   /* separación con el texto de abajo */
+}
+
+/* Resplandor dorado: pegado a la esquina superior izquierda de la fecha */
+.hero-date-wrap::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: -12px;
+  z-index: 0;
+
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(177, 141, 65, 0.65) 0%,
+    rgba(177, 141, 65, 0) 70%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Superposición con la corona: se mueve todo junto */
+@media (min-width: 992px) {
+  .hero-date-wrap {
+    margin-left: -48px;
+  }
+}
+/* ===== ESTUDIOS: cards ===== */
+
+.study-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  height: 100%;
+  min-height: 200px;
+  padding: 28px;
+
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.study-card:hover {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: var(--gold-bright);
+}
+
+.study-institution {
+  margin: 0;
+
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.study-name {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
+}
+
+/* Estado o enlace: siempre abajo de la card */
+.study-status,
+.study-link {
+  margin-top: auto;
+}
+
+.study-link {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  text-decoration: underline;
+  text-decoration-color: var(--gold-bright);
+  text-underline-offset: 6px;
+
+  transition: color 180ms ease;
+}
+
+.study-link:hover {
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-card,
+  .study-link {
+    transition: none;
+  }
+}
+
+/* ===== CONTACTO: enlaces como botones ===== */
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+}
+
+.contact-link {
+  padding: 10px 22px;
+
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.contact-link[href]:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: var(--gold-bright);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-link {
+    transition: none;
   }
 }
