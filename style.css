@@ -1,18 +1,17 @@
 :root {
   /* Superficies y texto */
-  --bg: var(--bg);
+  --bg: #d9d9d9;
   --surface: #cfcbcb;
-  --ink: var(--ink);
-  --ink-muted: var(--ink-muted);
+  --ink: #22211f;
+  --ink-muted: #514c43;
   --line: rgba(54, 43, 25, 0.2);
 
-  /* Dorado: --gold para texto chico (contraste ~5:1 sobre --bg),
-     --gold-bright para bordes, focus y detalles */
+  /* Dorado: --gold para texto chico, --gold-bright para bordes y detalles */
   --gold: #6d5120;
-  --gold-bright: var(--gold-bright);
+  --gold-bright: #967331;
 
   /* Tipografía */
-  --font-display: var(--font-display);
+  --font-display: Georgia, "Times New Roman", serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Layout */
@@ -133,7 +132,7 @@ button:focus-visible {
   z-index: 0;
   pointer-events: none;
 
-  background: url("./logos/Fondo.webp.webp") center bottom / auto 100% no-repeat;
+  background: url("./logos/Fondo.webp") center bottom / auto 100% no-repeat;
 }
 
 /* Difumina los lados y la base hacia el gris del sitio */
@@ -768,31 +767,6 @@ button:focus-visible {
 
 /* Encabezado */
 
-.studies-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-
-  margin-bottom: 24px;
-}
-
-.studies-logo {
-  display: block;
-
-  width: 40px;
-  height: 48px;
-  object-fit: contain;
-}
-
-.studies-title {
-  margin: 0;
-
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-}
 
 
 /* Tarjetas */
@@ -919,39 +893,6 @@ button:focus-visible {
   padding-inline: 24px;
 }
 
-
-/* Encabezado */
-
-.projects-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-
-  margin-bottom: 32px;
-}
-
-.projects-logo {
-  display: block;
-
-  width: auto;
-  height: 90px;
-  flex-shrink: 0;
-
-  object-fit: contain;
-  margin-right: -16px;
-}
-
-.projects-title {
-  margin: 0;
-
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-
 /* Tarjeta: captura arriba, información abajo */
 
 .project-card {
@@ -961,7 +902,6 @@ button:focus-visible {
   height: 100%;
   min-width: 0;
 }
-
 
 /* Marco de la captura */
 
@@ -1481,5 +1421,121 @@ a.project-preview:active .project-image {
     justify-content: center;
     -webkit-mask-image: none;
             mask-image: none;
+  }
+}
+
+/* ===== HERO: fecha con efecto vidrio ===== */
+
+.hero-right {
+  position: relative;
+}
+
+/* Resplandor dorado detrás de la fecha (es lo que el vidrio desenfoca) */
+.hero-right::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: calc(clamp(24px, 3vw, 56px) - 12px);
+  z-index: 0;
+
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(177, 141, 65, 0.95) 0%,
+    rgba(177, 141, 65, 0) 70%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.hero-date {
+  position: relative;
+  z-index: 1;
+
+  padding: 14px 26px;
+  margin-bottom: 90px; /* más aire hasta el texto (se suma al gap) */
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.12)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+          backdrop-filter: blur(14px) saturate(1.4);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),   /* brillo superior */
+    inset 0 -1px 0 rgba(54, 43, 25, 0.08),    /* borde inferior */
+    0 10px 30px rgba(54, 43, 25, 0.14);       /* sombra suave */
+}
+
+/* Si el navegador no soporta backdrop-filter, un fondo más sólido */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero-date {
+    background: rgba(255, 255, 255, 0.55);
+  }
+}
+
+/* ===== HERO: tipografía redondeada para la fecha ===== */
+
+.hero-date {
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+}
+
+.hero-day {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-month {
+  font-weight: 700;
+}
+/* ===== SECCIONES: patrón común ===== */
+
+.services-container,
+.studies-container,
+.projects-container {
+  max-width: var(--container);
+  padding-inline: var(--gutter);
+}
+
+.studies-section,
+.projects-section {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.section-eyebrow {
+  margin: 0 0 12px;
+
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+@media (max-width: 767.98px) {
+  .section-heading {
+    margin-bottom: 32px;
   }
 }

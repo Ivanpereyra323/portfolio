@@ -13,6 +13,10 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+
   <!-- Estilos personalizados: después de Bootstrap -->
   <link rel="stylesheet" href="style.css">
   <!-- Bootstrap Icons -->
@@ -117,31 +121,33 @@
       <!-- Fin del contenido principal -->
 
       <!-- Tecnologías: debajo del contenido, fuera de la fila -->
-      <div class="tech-glass">
- <div class="tech-marquee">
+      <div class="container tech-container">
+        <div class="tech-glass">
+          <div class="tech-marquee">
 
-  <ul class="tech-group list-unstyled mb-0" aria-label="Herramientas y tecnologías que utilizo">
-    <li class="tech-item"><img src="./logos/html.png" alt="HTML" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/gt.png" alt="GitHub" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/css.png" alt="CSS" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/figma.png" alt="Figma" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/jv.png" alt="JavaScript" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/rt.png" alt="React" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/ps.png" alt="Photoshop" width="40" height="40"></li>
-  </ul>
+            <ul class="tech-group list-unstyled mb-0" aria-label="Herramientas y tecnologías que utilizo">
+              <li class="tech-item"><img src="./logos/html.png" alt="HTML" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/gt.png" alt="GitHub" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/css.png" alt="CSS" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/figma.png" alt="Figma" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/jv.png" alt="JavaScript" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/rt.png" alt="React" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/ps.png" alt="Photoshop" width="40" height="40"></li>
+            </ul>
 
-  <!-- Copia decorativa para el bucle -->
-  <ul class="tech-group list-unstyled mb-0" aria-hidden="true">
-    <li class="tech-item"><img src="./logos/html.png" alt="" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/gt.png" alt="" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/css.png" alt="" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/figma.png" alt="" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/jv.png" alt="" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/rt.png" alt="" width="40" height="40"></li>
-    <li class="tech-item"><img src="./logos/ps.png" alt="" width="40" height="40"></li>
-  </ul>
+            <!-- Copia decorativa para el bucle -->
+            <ul class="tech-group list-unstyled mb-0" aria-hidden="true">
+              <li class="tech-item"><img src="./logos/html.png" alt="" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/gt.png" alt="" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/css.png" alt="" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/figma.png" alt="" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/jv.png" alt="" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/rt.png" alt="" width="40" height="40"></li>
+              <li class="tech-item"><img src="./logos/ps.png" alt="" width="40" height="40"></li>
+            </ul>
 
-</div>
+          </div>
+        </div>
       </div>
       <!-- Fin de tecnologías -->
 
@@ -308,16 +314,13 @@
     <!-- Fin de Servicios -->
     <!-- Estudios -->
     <section class="studies-section" id="estudios" aria-labelledby="studies-title">
-      <div class="container-fluid studies-container">
+      <div class="container studies-container">
 
         <!-- Encabezado -->
-        <div class="studies-heading">
-          <img src="./logos/logo-svg.png" alt="" class="studies-logo" width="40" height="48" loading="lazy">
-
-          <h2 id="studies-title" class="studies-title">
-            Estudios
-          </h2>
-        </div>
+        <header class="section-heading">
+          <p class="section-eyebrow">Formación</p>
+          <h2 class="section-title" id="studies-title">Estudios</h2>
+        </header>
 
         <!-- Tarjetas -->
         <div class="row g-3">
@@ -394,12 +397,9 @@
     <section class="projects-section" id="proyectos" aria-labelledby="projects-title">
       <div class="container projects-container">
 
-        <header class="projects-heading">
-          <img src="./logos/logo-svg.png" alt="" class="projects-logo" width="50" height="60" loading="lazy">
-
-          <h2 class="projects-title" id="projects-title">
-            Proyectos
-          </h2>
+        <header class="section-heading">
+          <p class="section-eyebrow">Trabajo seleccionado</p>
+          <h2 class="section-title" id="projects-title">Proyectos</h2>
         </header>
 
         <div class="row g-4">
@@ -524,14 +524,15 @@
       </div>
     </section>
     <!-- Fin de Contacto -->
+  </main>
 
-    <!-- Bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"></script>
+  <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
 
-    <!-- Fecha y ajustes personalizados -->
-    <script src="animaciones.js"></script>
+  <!-- Fecha y ajustes personalizados -->
+  <script src="animaciones.js"></script>
 
 </body>
 
