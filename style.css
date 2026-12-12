@@ -1657,3 +1657,43 @@ a.project-preview:active .project-image {
     transition: none;
   }
 }
+
+/* ===== HERO: celular ===== */
+
+@media (max-width: 767.98px) {
+
+  /* Reserva debajo del texto el alto exacto de la estatua
+     (150% del ancho × proporción 16:9 = 84vw) */
+  .hero-container {
+    padding-bottom: calc(84vw + 8px);
+  }
+
+  .hero-visual {
+    background-size: 150% auto;
+    background-position: center bottom;
+    opacity: 1;
+
+    /* Difumina el borde superior de la imagen para que las espinas
+       no queden cortadas en seco */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent calc(100% - 84vw),
+      #000 calc(100% - 84vw + 48px)
+    );
+            mask-image: linear-gradient(
+      to bottom,
+      transparent calc(100% - 84vw),
+      #000 calc(100% - 84vw + 48px)
+    );
+  }
+
+  /* Resplandor y fecha un poco más contenidos */
+  .hero-date-wrap::before {
+    width: 80px;
+    height: 80px;
+  }
+
+  .hero-day {
+    font-size: 2.75rem;
+  }
+}
