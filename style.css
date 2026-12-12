@@ -1390,9 +1390,9 @@ a.project-preview:active .project-image {
 
 .tech-glass .tech-group {
   display: flex;
-  flex: 0 0 auto;        /* que no se achique */
-  min-width: 100%;       /* siempre al menos del ancho de la barra */
-  justify-content: space-around;
+  flex: 0 0 616px;        /* que no se achique */
+  min-width: 616%;       /* siempre al menos del ancho de la barra */
+  justify-content: flex-start;
   margin: 0;
   padding: 0;
 
@@ -1401,7 +1401,7 @@ a.project-preview:active .project-image {
 
 .tech-glass .tech-item {
   flex: 0 0 48px;
-  margin-inline: 16px;
+  margin-inline: 20px;
 }
 
 @keyframes tech-scroll {
