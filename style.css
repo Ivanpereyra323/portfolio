@@ -1380,49 +1380,9 @@ a.project-preview:active .project-image {
   padding-top: calc(clamp(48px, 7vw, 96px) + 44px);
 }
 
-/* Carrusel */
-.tech-marquee {
-  display: flex;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-}
 
-.tech-glass .tech-group {
-  display: flex;
-  flex: 0 0 616px;        /* que no se achique */
-  min-width: 616%;       /* siempre al menos del ancho de la barra */
-  justify-content: flex-start;
-  margin: 0;
-  padding: 0;
 
-  animation: tech-scroll 30s linear infinite;
-}
 
-.tech-glass .tech-item {
-  flex: 0 0 48px;
-  margin-inline: 20px;
-}
-
-@keyframes tech-scroll {
-  to { transform: translateX(-100%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tech-glass .tech-group {
-    animation: none;
-  }
-
-  .tech-glass .tech-group[aria-hidden="true"] {
-    display: none;
-  }
-
-  .tech-marquee {
-    justify-content: center;
-    -webkit-mask-image: none;
-            mask-image: none;
-  }
-}
 
 /* ===== HERO: fecha con efecto vidrio ===== */
 
@@ -1695,5 +1655,93 @@ a.project-preview:active .project-image {
 
   .hero-day {
     font-size: 2.75rem;
+  }
+}
+
+/* ===== TECNOLOGÍAS: carrusel ===== */
+
+.tech-glass {
+  --tech-group-width: 616px; /* 7 íconos × 88px (48 de ícono + 40 de margen) */
+}
+
+.tech-marquee {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Bordes difuminados con degradados (más estable en Safari que una máscara) */
+.tech-marquee::before,
+.tech-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+
+  width: 14%;
+  pointer-events: none;
+}
+
+.tech-marquee::before {
+  left: 0;
+  background: linear-gradient(to right, #000, transparent);
+}
+
+.tech-marquee::after {
+  right: 0;
+  background: linear-gradient(to left, #000, transparent);
+}
+
+.tech-glass .tech-group {
+  display: flex;
+  flex: 0 0 var(--tech-group-width);
+  width: var(--tech-group-width);
+  margin: 0;
+  padding: 0;
+
+  will-change: transform;
+  animation: tech-scroll 30s linear infinite;
+}
+
+.tech-glass .tech-item {
+  flex: 0 0 48px;
+  margin-inline: 20px;
+}
+
+@keyframes tech-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(calc(-1 * var(--tech-group-width)), 0, 0); }
+}
+
+/* Pausa al pasar el mouse (solo donde hay mouse; en celular un toque
+   dejaría el carrusel frenado) */
+@media (hover: hover) {
+  .tech-glass:hover .tech-group {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-glass .tech-group {
+    animation: none;
+    flex: 0 1 auto;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 12px;
+  }
+
+  .tech-glass .tech-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .tech-marquee {
+    justify-content: center;
+  }
+
+  .tech-marquee::before,
+  .tech-marquee::after {
+    display: none;
   }
 }
