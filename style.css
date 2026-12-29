@@ -1661,7 +1661,7 @@ a.project-preview:active .project-image {
 /* ===== TECNOLOGÍAS: carrusel ===== */
 
 .tech-glass {
-  --tech-group-width: 616px; /* 7 íconos × 88px (48 de ícono + 40 de margen) */
+  --tech-group-width: 616px; 
 }
 
 .tech-marquee {
@@ -1670,7 +1670,7 @@ a.project-preview:active .project-image {
   overflow: hidden;
 }
 
-/* Bordes difuminados con degradados (más estable en Safari que una máscara) */
+
 .tech-marquee::before,
 .tech-marquee::after {
   content: "";
@@ -1714,8 +1714,7 @@ a.project-preview:active .project-image {
   to   { transform: translate3d(calc(-1 * var(--tech-group-width)), 0, 0); }
 }
 
-/* Pausa al pasar el mouse (solo donde hay mouse; en celular un toque
-   dejaría el carrusel frenado) */
+
 @media (hover: hover) {
   .tech-glass:hover .tech-group {
     animation-play-state: paused;
@@ -1744,4 +1743,9 @@ a.project-preview:active .project-image {
   .tech-marquee::after {
     display: none;
   }
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
 }
